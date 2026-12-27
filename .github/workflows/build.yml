@@ -12,11 +12,15 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Unzip uploaded project archive (if present)
+      - name: Unzip latest uploaded project zip
         run: |
-          if [ -f "IGRandomFiller_AndroidStudio.zip" ]; then
-            echo "Unzipping IGRandomFiller_AndroidStudio.zip..."
-            unzip -o IGRandomFiller_AndroidStudio.zip
+          ZIP_FILE=$(ls -t *.zip 2>/dev/null | head -n 1)
+          if [ -n "$ZIP_FILE" ]; then
+            echo "Unzipping $ZIP_FILE..."
+            unzip -o "$ZIP_FILE"
+          else
+            echo "No .zip file found!"
+            exit 1
           fi
           ls -la
 
